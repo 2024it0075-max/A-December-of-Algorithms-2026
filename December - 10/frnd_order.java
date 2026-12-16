@@ -2,22 +2,27 @@ import java.util.Scanner;
 public class frnd_order{
     public static int[] ord(int[] order,int[] friends)
     {
-        int []res=new int[friends.length];
+        boolean  []res=new boolean[order.length+1];
+        int [] result=new int [friends.length];
         int k=0;
-        for(int i=0;i<order.length;i++)
+        for(int i=0;i<friends.length;i++)
         {
-            for(int j=0;j<friends.length;j++)
+        
+            res[friends[i]]=true;
+        }
+
+            for(int j=0;j<order.length;j++)
             {
-                if(order[i]==friends[j])
+                 int y=order[j];
+                 if(res[y] == true)
                 {
-                    res[k++]=order[i];
-                    break;
+                    result[k++]=y;
                 }
 
             }
+        
+        return result;
         }
-        return res;
-    }
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);
         System.out.println("Enter the number of orders:");
@@ -34,10 +39,11 @@ public class frnd_order{
         {
             friends[i]=sc.nextInt();
         }
-        int [] result= ord(order,friends);
-        for(int i=0;i<result.length;i++)
+        int [] r= ord(order,friends);
+        for(int i=0;i<r.length;i++)
         {
-            System.out.print(result[i]+" ");
+            System.out.print(r[i]+" ");
         }
         sc.close();
-}}
+}
+}
